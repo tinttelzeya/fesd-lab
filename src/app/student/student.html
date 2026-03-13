@@ -1,0 +1,47 @@
+<h2>Student Form</h2>
+
+<div>
+  <label>Name</label>
+  <input type="text" [(ngModel)]="name">
+</div>
+
+<div>
+  <label>Email</label>
+  <input type="text" [(ngModel)]="email">
+</div>
+
+<div>
+  <label>Phone</label>
+  <input type="text" [(ngModel)]="phone">
+</div>
+
+<br>
+
+<button (click)="addStudent()">Add Student</button>
+
+<hr>
+
+<h2>Student List</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+  <th>Name</th>
+  <th>Email</th>
+  <th>Phone</th>
+  <th>Action</th>
+</tr>
+
+<tr *ngFor="let s of students; let i=index">
+
+  <td>{{s.name}}</td>
+  <td>{{s.email}}</td>
+  <td>{{s.phone}}</td>
+
+  <td>
+    <button (click)="deleteStudent(i)">Delete</button>
+  </td>
+
+</tr>
+
+</table>
